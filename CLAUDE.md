@@ -67,4 +67,6 @@ project is built on, and it marks the open questions.
 - Spell data in `data/spells.json`.
 - Milestone 1: Godot skeleton with the tick loop, lanes, mana, HP and the
   match timer. Rules live in `game/scripts/core/` and are tested headlessly.
-- Next: gesture pad, spellbook and hand (milestone 2).
+- Milestone 2: gesture recogniser, deck and hand, placement flow (placing
+  mode, windup, cancel and refund), gesture pad and spellbook on screen.
+- Next: spell behaviour, thralls walking, wards, orbs, hexes (milestone 3).

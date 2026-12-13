@@ -50,6 +50,8 @@ marked OPEN is not settled yet.
 - Casting from an open page refills that page automatically from the reserve,
   in the order the reserve was shuffled at the start of the match.
 - Flipping the book costs **no mana**.
+- **Prototype assumption:** the cast spell goes to the back of the reserve,
+  so the 8 spells keep cycling.
 - **OPEN:** does flipping only preview the next reserve page, or can it swap
   which open page is replaced next? Current prototype assumption: **preview
   only**, showing the next reserve spell. Swapping is deferred because it
@@ -64,6 +66,10 @@ marked OPEN is not settled yet.
   cardinal gesture.
 - A gesture identifies the spell. It cannot be cast without a matching spell in
   the hand.
+- One stroke (finger down to finger up) is one gesture. **Prototype shape
+  definitions:** `CIRCLE` turns about a full turn and ends near its start.
+  `LOOP` turns about a full turn, crosses itself and ends away from its start
+  (a curl). `ZIGZAG` is three or more straight strokes with sharp turns.
 
 ## Placement
 
@@ -88,6 +94,8 @@ Rules:
 - A tap snaps to the lane under the finger and to a set depth on that lane.
 - Thralls cannot stack on one tile. If the tapped tile is full, the new thralls
   spawn one tile behind it.
+- **Prototype assumption:** the mana is taken when the gesture is recognised
+  and held until the spell goes live, so it can be refunded on cancel.
 - **Cancel:** tapping the pad again, or leaving placing mode unused for about
   3 seconds, cancels the placement and refunds the mana. Once the spell is live,
   the mana is spent and cannot be refunded.

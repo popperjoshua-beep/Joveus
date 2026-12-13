@@ -7,6 +7,9 @@ const TEST_FILES := [
 	"res://tests/test_mana.gd",
 	"res://tests/test_arena.gd",
 	"res://tests/test_match.gd",
+	"res://tests/test_gestures.gd",
+	"res://tests/test_hand.gd",
+	"res://tests/test_casting.gd",
 ]
 
 
@@ -15,7 +18,7 @@ func _init() -> void:
 	var total := 0
 	for path in TEST_FILES:
 		var script = load(path)
-		if script == null:
+		if script == null or not script.can_instantiate():
 			total += 1
 			failures += 1
 			print("  FAIL  could not load %s" % path)
@@ -27,7 +30,12 @@ func _init() -> void:
 				continue
 			total += 1
 			suite.errors.clear()
+			suite.checks = 0
 			suite.call(name)
+			# A script error stops a test early without recording a failure,
+			# so a test that made no checks at all counts as failed.
+			if suite.checks == 0:
+				suite.errors.append("made no checks (did it crash? see SCRIPT ERROR above)")
 			if suite.errors.is_empty():
 				print("  PASS  %s.%s" % [path.get_file().get_basename(), name])
 			else:
