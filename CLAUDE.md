@@ -65,4 +65,6 @@ project is built on, and it marks the open questions.
 - Git repository created.
 - Design decisions recorded in `DESIGN.md`.
 - Spell data in `data/spells.json`.
-- Next: a Godot project skeleton with the tick loop, lanes and mana.
+- Milestone 1: Godot skeleton with the tick loop, lanes, mana, HP and the
+  match timer. Rules live in `game/scripts/core/` and are tested headlessly.
+- Next: gesture pad, spellbook and hand (milestone 2).
