@@ -11,7 +11,12 @@
     "placement_cancel_seconds": 3,
     "flip_mana_cost": 0,
     "placement_zone": "own_half",
-    "thrall_stack_limit": 1
+    "thrall_stack_limit": 1,
+    "arena_rows": 12,
+    "wizard_hp": 20,
+    "match_time_limit_seconds": 180,
+    "lane_change_cooldown_ticks": 1,
+    "lane_slide_seconds": 0.2
   },
   "spells": [
     {

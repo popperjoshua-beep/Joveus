@@ -145,10 +145,21 @@ Eight spells, two per type. Values live in `data/spells.json`.
 | Firebolt | Hex | UP (aimed by the stroke) |
 | Frost Slow | Hex | DOWN_RIGHT |
 
+## Win condition
+
+- Each wizard starts with `wizard_hp` HP (see `config` in `data/spells.json`).
+- A wizard whose HP reaches zero loses.
+- The match has a time limit (`match_time_limit_seconds`). When it runs out,
+  the wizard with more HP wins. Equal HP is a draw.
+
+## Arena size
+
+- Each lane has `arena_rows` tiles (12 for now). Row 0 is the player's back
+  row, the last row is the opponent's. Each side owns half the rows.
+
 ## Open questions
 
 1. Flipping: preview only (current assumption) or allow swaps?
 2. Lateral movement speed and whether the wizard can be pushed off a lane.
-3. Win condition for the prototype: reduce the NPC's HP to zero, or hold more
-   of the arena after a time limit?
+3. ~~Win condition~~ Decided, see "Win condition".
 4. Combos and elemental interactions: deferred until the base loop is tested.
