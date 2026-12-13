@@ -1,0 +1,184 @@
+{
+  "config": {
+    "tick_seconds": 0.5,
+    "lanes": 3,
+    "mana_cap": 20,
+    "mana_regen_every_ticks": 2,
+    "mana_regen_amount": 1,
+    "deck_size": 8,
+    "hand_size": 4,
+    "placement_windup_ticks": 2,
+    "placement_cancel_seconds": 3,
+    "flip_mana_cost": 0,
+    "placement_zone": "own_half",
+    "thrall_stack_limit": 1
+  },
+  "spells": [
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "type": "thrall",
+      "gesture": ["DOWN"],
+      "mana_cost": 4,
+      "placement": "lane_tap",
+      "windup_ticks": 2,
+      "cooldown_ticks": 4,
+      "effect": {
+        "count": 1,
+        "hp": 3,
+        "move_every_ticks": 2,
+        "drift": null
+      },
+      "counters": {
+        "weak_to": ["orb", "area"],
+        "strong_against": ["hex"]
+      }
+    },
+    {
+      "id": "raise_the_dead",
+      "name": "Raise the Dead",
+      "type": "thrall",
+      "gesture": ["DOWN", "UP"],
+      "mana_cost": 8,
+      "placement": "lane_tap",
+      "windup_ticks": 2,
+      "cooldown_ticks": 8,
+      "effect": {
+        "count": 3,
+        "hp": 3,
+        "move_every_ticks": 2,
+        "drift": {
+          "target": "caster",
+          "duration_ticks": 10
+        }
+      },
+      "counters": {
+        "weak_to": ["orb", "area"],
+        "strong_against": ["hex"]
+      }
+    },
+    {
+      "id": "shield_totem",
+      "name": "Shield Totem",
+      "type": "ward",
+      "gesture": ["CIRCLE"],
+      "mana_cost": 6,
+      "placement": "lane_tap",
+      "windup_ticks": 2,
+      "cooldown_ticks": 6,
+      "effect": {
+        "hp": 6,
+        "lifetime_ticks": 60,
+        "blocks_projectiles": true,
+        "covers_lanes": 1,
+        "attack": null
+      },
+      "counters": {
+        "weak_to": ["hex"],
+        "strong_against": ["hex_projectile"]
+      }
+    },
+    {
+      "id": "stone_bulwark",
+      "name": "Stone Bulwark",
+      "type": "ward",
+      "gesture": ["LEFT", "RIGHT"],
+      "mana_cost": 8,
+      "placement": "lane_tap",
+      "windup_ticks": 2,
+      "cooldown_ticks": 10,
+      "effect": {
+        "hp": 4,
+        "lifetime_ticks": 10,
+        "blocks_projectiles": true,
+        "covers_lanes": 3,
+        "attack": null
+      },
+      "counters": {
+        "weak_to": ["hex"],
+        "strong_against": ["thrall"]
+      }
+    },
+    {
+      "id": "lightning_orb",
+      "name": "Lightning Orb",
+      "type": "orb",
+      "gesture": ["ZIGZAG"],
+      "mana_cost": 6,
+      "placement": "lane_tap",
+      "windup_ticks": 2,
+      "cooldown_ticks": 6,
+      "effect": {
+        "lifetime_ticks": 40,
+        "radius_tiles": 1,
+        "damage": 1,
+        "damage_every_ticks": 2
+      },
+      "counters": {
+        "weak_to": ["ward"],
+        "strong_against": ["thrall"]
+      }
+    },
+    {
+      "id": "plague_cloud",
+      "name": "Plague Cloud",
+      "type": "orb",
+      "gesture": ["LOOP"],
+      "mana_cost": 8,
+      "placement": "lane_tap",
+      "windup_ticks": 2,
+      "cooldown_ticks": 10,
+      "effect": {
+        "lifetime_ticks": 60,
+        "radius_tiles": 2,
+        "damage": 1,
+        "damage_every_ticks": 4
+      },
+      "counters": {
+        "weak_to": ["ward"],
+        "strong_against": ["thrall", "hex"]
+      }
+    },
+    {
+      "id": "firebolt",
+      "name": "Firebolt",
+      "type": "hex",
+      "gesture": ["UP"],
+      "mana_cost": 4,
+      "placement": "aimed",
+      "windup_ticks": 0,
+      "cooldown_ticks": 2,
+      "effect": {
+        "damage": 2,
+        "speed_tiles_per_tick": 1,
+        "aim": "stroke",
+        "hits": "first_in_path"
+      },
+      "counters": {
+        "weak_to": ["thrall", "ward"],
+        "strong_against": ["ward"]
+      }
+    },
+    {
+      "id": "frost_slow",
+      "name": "Frost Slow",
+      "type": "hex",
+      "gesture": ["DOWN_RIGHT"],
+      "mana_cost": 6,
+      "placement": "aimed",
+      "windup_ticks": 0,
+      "cooldown_ticks": 4,
+      "effect": {
+        "slow_percent": 50,
+        "duration_ticks": 10,
+        "speed_tiles_per_tick": 1,
+        "aim": "stroke",
+        "hits": "first_in_path"
+      },
+      "counters": {
+        "weak_to": ["ward"],
+        "strong_against": ["thrall"]
+      }
+    }
+  ]
+}
