@@ -7,6 +7,7 @@ const TEST_FILES := [
 	"res://tests/test_mana.gd",
 	"res://tests/test_arena.gd",
 	"res://tests/test_match.gd",
+	"res://tests/test_gestures.gd",
 ]
 
 
